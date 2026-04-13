@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Working App</h2>
+<input id="n"><button onclick="add()">Add</button>
+<ul id="list"></ul>
+<script>
+async function load(){
+ let r=await fetch('/api/orphans');
+ let d=await r.json();
+ list.innerHTML=d.map(x=>`<li>${x.name}</li>`).join('');
+}
+async function add(){
+ await fetch('/api/orphans',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n.value})});
+ load();
+}
+load();
+</script>
+</body>
+</html>
